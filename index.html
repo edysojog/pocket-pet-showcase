@@ -340,7 +340,8 @@
       <p class="intro">
         Wild battles are not optional. Every game hour, a healthy pet that isn't already fighting has a
         <b>15% chance</b> of being met by a challenger within one level of itself. The battle opens by itself and
-        can't be closed until it ends.
+        can't be closed until it ends — but a pet always gets <b>20 real seconds of quiet</b> after a challenger
+        appears and after a fight ends, because at x8 a game hour goes by in under four seconds.
       </p>
 
       <div class="device wide" style="margin:1.7rem 0 0">
@@ -542,7 +543,7 @@
         <li><span class="cond">always</span><span class="eff">Food −1 and water −1. The clock moves one hour.</span></li>
         <li><span class="cond">food ≤ 3 or water ≤ 3</span><span class="eff">Energy −1 — too hungry or thirsty to rest. Happiness −1.</span></li>
         <li><span class="cond">otherwise</span><span class="eff">Energy +1 and age +1. <em>A neglected pet never grows older.</em></span></li>
-        <li><span class="cond">healthy, not battling</span><span class="eff">15% chance a wild challenger appears — the battle starts at once and costs 2 energy.</span></li>
+        <li><span class="cond">healthy, not battling, 20s since the last</span><span class="eff">15% chance a wild challenger appears — the battle starts at once and costs 2 energy.</span></li>
         <li><span class="cond">on crossing ≤ 3</span><span class="eff">Push to the owner — once, on the crossing, not every tick.</span></li>
         <li><span class="cond">0 food or water, 6 hours</span><span class="eff">The pet dies.</span></li>
       </ol>
@@ -644,6 +645,7 @@ npm run dev  <span class="c"># restart on change</span></pre>
                 <tr><td>PORT</td><td>3000</td></tr>
                 <tr><td>GAME_HOUR_MS</td><td>30000</td></tr>
                 <tr><td>ENCOUNTER_CHANCE</td><td>0.15</td></tr>
+                <tr><td>ENCOUNTER_COOLDOWN_MS</td><td>20000</td></tr>
                 <tr><td>DB_FILE</td><td>data/pets.db</td></tr>
                 <tr><td>VAPID_SUBJECT</td><td>mailto:admin@…</td></tr>
               </tbody>
