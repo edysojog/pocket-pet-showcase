@@ -1,0 +1,1120 @@
+<title>Pocket Pet Handbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Spectral:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
+<style>
+  :root {
+    --paper:      #cdccbe;
+    --paper-2:    #d7d6c9;
+    --ink:        #191b14;
+    --ink-soft:   #585a49;
+    --rule:       #a9a795;
+    --rule-soft:  #bbb9a8;
+    --blue:       #2a6f9e;
+    --alarm:      #b63a25;
+    --shell:      #e7e3d5;
+    --shell-edge: #b4b0a0;
+    --panel:      #14170f;
+    --lcd:        #9db440;
+    --lcd-dim:    #8ea43a;
+    --lcd-on:     #1b2310;
+    --fire:       #c2541f;
+    --grass:      #3f7d2c;
+    --water:      #22648f;
+
+    font-family: Spectral, Georgia, serif;
+    color: var(--ink);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #14160f;
+      --paper-2:    #1b1e15;
+      --ink:        #e2e1d0;
+      --ink-soft:   #9a9b88;
+      --rule:       #343729;
+      --rule-soft:  #272a1f;
+      --blue:       #7fc1e8;
+      --alarm:      #e07a62;
+      --shell:      #272a1e;
+      --shell-edge: #3c4030;
+      --fire:       #e8903f;
+      --grass:      #7fc46a;
+      --water:      #6fb6e0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #14160f;
+    --paper-2:    #1b1e15;
+    --ink:        #e2e1d0;
+    --ink-soft:   #9a9b88;
+    --rule:       #343729;
+    --rule-soft:  #272a1f;
+    --blue:       #7fc1e8;
+    --alarm:      #e07a62;
+    --shell:      #272a1e;
+    --shell-edge: #3c4030;
+    --fire:       #e8903f;
+    --grass:      #7fc46a;
+    --water:      #6fb6e0;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.62; }
+  p { margin: 0; }
+  h1, h2, h3 { margin: 0; font-family: Archivo, system-ui, sans-serif; text-wrap: balance; line-height: 1.08; }
+  code, .mono { font-family: "DM Mono", ui-monospace, monospace; font-size: .85em; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  em { font-style: italic; }
+  ::selection { background: var(--lcd); color: var(--lcd-on); }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ===== masthead ===== */
+  .mast { border-bottom: 1px solid var(--rule); }
+  .mast .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.4rem; padding: .85rem 0; }
+  .mast .name { font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; font-size: 1rem; }
+  .mast .doc, .mast .rev { font-family: "DM Mono", monospace; font-size: .72rem; color: var(--ink-soft); }
+  .mast .rev { margin-left: auto; }
+
+  /* ===== dark instrument panel ===== */
+  .panel {
+    background: var(--panel);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(157,180,64,.10), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px);
+    color: #d9dcc8; border-bottom: 1px solid var(--rule);
+  }
+  .panel .wrap { display: grid; gap: clamp(1.8rem, 4vw, 3.2rem); padding: clamp(2.2rem, 5vw, 3.6rem) 0; }
+  @media (min-width: 900px) { .panel .wrap { grid-template-columns: 1fr 332px; align-items: center; } }
+  .panel h1 {
+    font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.035em;
+    text-transform: uppercase; color: #f0f1e2;
+  }
+  .panel h1 .thin { font-weight: 500; color: #9aa585; display: block; letter-spacing: -.02em; }
+  .panel .blurb { margin-top: 1.2rem; max-width: 54ch; color: #b8bda6; font-size: 1.05rem; }
+  .panel .blurb b { color: #eef0df; font-weight: 600; }
+  .specs { margin-top: 1.6rem; display: grid; max-width: 34rem; border-top: 1px solid #2e3327; }
+  .specs div {
+    display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; padding: .42rem 0;
+    border-bottom: 1px solid #2e3327; font-family: "DM Mono", monospace; font-size: .76rem;
+  }
+  .specs .k { color: #7f8a6c; text-transform: uppercase; letter-spacing: .08em; }
+  .specs .v { color: #d6dac4; }
+
+  /* ===== devices ===== */
+  .device {
+    background: var(--shell); border: 1px solid var(--shell-edge);
+    border-radius: 46% 46% 42% 42% / 26% 26% 30% 30%;
+    padding: 1.5rem 1.35rem 1.25rem; max-width: 332px; margin-inline: auto; width: 100%;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -14px 26px rgba(0,0,0,.08), 0 18px 40px -26px rgba(0,0,0,.7);
+  }
+  .device.wide { max-width: 480px; border-radius: 22px 22px 26px 26px; padding: 1.2rem 1.25rem 1.1rem; }
+  :root[data-theme="dark"] .device, :root:not([data-theme="light"]) .device { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 40px -26px #000; }
+
+  .device .cap {
+    font-family: Silkscreen, monospace; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-soft); text-align: center; margin-bottom: .55rem;
+  }
+  .screen {
+    background: var(--lcd); border: 2px solid #5f6d2a; border-radius: 6px; padding: 7px;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), inset 0 3px 10px rgba(0,0,0,.2);
+  }
+  .screen canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+  .readout {
+    display: flex; justify-content: space-between; gap: .4rem; margin-top: .5rem;
+    font-family: Silkscreen, monospace; font-size: .56rem; color: var(--ink-soft);
+  }
+  .readout b { color: var(--ink); font-weight: 400; }
+  .readout .warn { color: var(--alarm); }
+
+  .pads { display: flex; justify-content: center; gap: 1.15rem; margin-top: 1rem; }
+  .pads button {
+    width: 54px; height: 54px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--shell-edge); background: var(--paper-2); color: var(--ink);
+    font-family: Silkscreen, monospace; font-size: .52rem; line-height: 1.25;
+    box-shadow: 0 3px 0 var(--shell-edge); transition: transform .06s, box-shadow .06s;
+  }
+  .pads button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--shell-edge); }
+  .pads button span { display: block; font-size: .72rem; }
+
+  .keys { display: flex; justify-content: center; gap: .4rem; margin-top: .85rem; flex-wrap: wrap; }
+  .keys button {
+    font-family: Silkscreen, monospace; font-size: .52rem; padding: .35rem .5rem; cursor: pointer;
+    border: 1px solid var(--shell-edge); border-radius: 4px; background: var(--paper-2); color: var(--ink-soft);
+  }
+  .keys button[aria-pressed="true"] { background: var(--lcd); border-color: #5f6d2a; color: var(--lcd-on); }
+  .brandplate {
+    margin-top: 1rem; text-align: center; font-family: Archivo, sans-serif; font-weight: 800;
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  /* battle unit */
+  .log {
+    margin-top: .55rem; min-height: 3.1rem; padding: .45rem .55rem; border: 1px solid var(--shell-edge);
+    border-radius: 4px; background: var(--paper-2);
+    font-family: Silkscreen, monospace; font-size: .54rem; line-height: 1.7; color: var(--ink);
+  }
+  .log .sup { color: var(--alarm); }
+  .moves { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; margin-top: .6rem; }
+  .moves button {
+    font-family: Silkscreen, monospace; font-size: .54rem; padding: .5rem .4rem; cursor: pointer;
+    border: 1px solid var(--shell-edge); border-radius: 4px; background: var(--paper-2); color: var(--ink);
+    box-shadow: 0 2px 0 var(--shell-edge);
+  }
+  .moves button:active { transform: translateY(2px); box-shadow: none; }
+  .moves button:disabled { opacity: .45; cursor: default; }
+  .moves .sub { display: block; font-size: .46rem; color: var(--ink-soft); margin-top: .18rem; }
+  .moves .wide2 { grid-column: span 2; }
+
+  /* ===== manual sheets ===== */
+  .sheet { border-bottom: 1px solid var(--rule); }
+  .sheet .wrap { display: grid; gap: .9rem 2.6rem; padding: clamp(2.2rem, 4.6vw, 3.4rem) 0; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .sheet .wrap { grid-template-columns: 9.5rem 1fr; } }
+  .marginal { font-family: "DM Mono", monospace; font-size: .72rem; color: var(--ink-soft); line-height: 1.55; }
+  .marginal .fig { display: block; color: var(--ink); letter-spacing: .08em; text-transform: uppercase; }
+  .sheet h2 { font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom: .85rem; }
+  .sheet h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; margin: 1.7rem 0 .7rem; }
+  .sheet .intro { max-width: 60ch; font-size: 1.03rem; }
+  .sheet .intro + * { margin-top: 1.7rem; }
+  .sheet p + p { margin-top: .7rem; }
+
+  /* entry list */
+  .entries { border-top: 1px solid var(--rule); }
+  .entry { display: grid; gap: .15rem 1.6rem; padding: .9rem 0; border-bottom: 1px solid var(--rule-soft); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .entry { grid-template-columns: 13rem 1fr; } }
+  .entry h3 { font-size: .96rem; font-weight: 700; margin: 0; text-transform: none; letter-spacing: -.005em; }
+  .entry .k { font-family: "DM Mono", monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); display: block; margin-bottom: .15rem; }
+  .entry p { color: var(--ink-soft); max-width: 58ch; }
+  .entry:hover h3 { color: var(--blue); }
+
+  ol.seq { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; border-top: 1px solid var(--rule); }
+  ol.seq li { counter-increment: s; display: grid; grid-template-columns: 2.1rem 1fr; gap: 1rem; padding: .78rem 0; border-bottom: 1px solid var(--rule-soft); align-items: baseline; }
+  ol.seq li::before { content: counter(s, decimal-leading-zero); font-family: "DM Mono", monospace; font-size: .74rem; color: var(--blue); }
+  ol.seq .cond { font-family: "DM Mono", monospace; font-size: .78rem; }
+  ol.seq .eff { color: var(--ink-soft); }
+
+  /* tables */
+  .scroller { overflow-x: auto; border-top: 1px solid var(--rule); }
+  table { width: 100%; border-collapse: collapse; font-family: "DM Mono", monospace; font-size: .78rem; }
+  th, td { text-align: left; padding: .48rem .9rem .48rem 0; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; }
+  th { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 400; }
+  td.verb { color: var(--blue); font-weight: 500; }
+  td.note { font-family: Spectral, serif; font-size: .9rem; color: var(--ink-soft); white-space: normal; min-width: 17rem; }
+  td.fire { color: var(--fire); } td.grass { color: var(--grass); } td.water { color: var(--water); }
+  td.num { text-align: right; padding-right: 1.4rem; }
+
+  /* type triangle */
+  .triangle { display: grid; gap: .5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .beats { display: flex; align-items: center; gap: .6rem; font-family: "DM Mono", monospace; font-size: .8rem; }
+  .beats .t { font-weight: 500; }
+  .beats .x { color: var(--ink-soft); font-size: .72rem; }
+
+  /* form chart */
+  .forms { display: grid; gap: .8rem; grid-template-columns: 7rem repeat(3, 1fr); align-items: center; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .forms .hd { font-family: "DM Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-soft); }
+  .forms .row-label { font-family: "DM Mono", monospace; font-size: .78rem; }
+  .forms figure { margin: 0; text-align: center; }
+  .forms canvas { width: 100%; max-width: 104px; height: auto; image-rendering: pixelated; background: var(--lcd); border: 1px solid #5f6d2a; border-radius: 4px; padding: 3px; }
+  .forms figcaption { font-family: Silkscreen, monospace; font-size: .52rem; color: var(--ink-soft); margin-top: .35rem; }
+  @media (max-width: 620px) { .forms { grid-template-columns: 1fr 1fr 1fr; } .forms .hd:first-child, .forms .row-label { grid-column: 1 / -1; } }
+
+  /* modules */
+  .modules { display: grid; border-top: 1px solid var(--rule); }
+  .module { padding: .95rem 0; border-bottom: 1px solid var(--rule-soft); display: grid; gap: .5rem 1.6rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .module { grid-template-columns: 13rem 1fr; } }
+  .module .file { font-family: "DM Mono", monospace; font-size: .82rem; }
+  .module .lines { font-family: "DM Mono", monospace; font-size: .68rem; color: var(--ink-soft); }
+  .module ul { margin: 0; padding-left: 1.05rem; display: grid; gap: .25rem; }
+  .module li { color: var(--ink-soft); font-size: .95rem; }
+  .module li b { color: var(--ink); font-weight: 600; }
+
+  .pipe, pre {
+    margin: 0; padding: .95rem 1.1rem; background: var(--paper-2); overflow-x: auto;
+    font-family: "DM Mono", monospace; font-size: .75rem; color: var(--ink-soft); white-space: pre; line-height: 1.75;
+  }
+  .pipe { margin-top: 1.6rem; border-left: 2px solid var(--blue); }
+  pre { border-left: 2px solid var(--rule); white-space: pre; }
+  .pipe b, pre b { color: var(--ink); font-weight: 500; }
+  pre .c { color: var(--ink-soft); opacity: .75; }
+  .formula {
+    margin-top: 1.2rem; padding: 1rem 1.1rem; border-left: 2px solid var(--blue); background: var(--paper-2);
+    font-family: "DM Mono", monospace; font-size: .8rem; color: var(--ink); overflow-x: auto; white-space: pre;
+  }
+  .twocol { display: grid; gap: 1.6rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .twocol { grid-template-columns: 1fr 1fr; } }
+
+  footer { padding: 1.5rem 0 3rem; font-family: "DM Mono", monospace; font-size: .72rem; color: var(--ink-soft); }
+  footer a { color: var(--blue); }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <span class="name">Pocket Pet</span>
+    <span class="doc">Owner's handbook · model PP-2 · starters &amp; battles</span>
+    <span class="rev">proiect_tweb · 4,001 lines</span>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="wrap">
+    <div>
+      <h1>Raise it, or lose it<span class="thin">then send it into battle.</span></h1>
+      <p class="blurb">
+        A virtual pet that lives on a server, not in a tab. Owners adopt a <b>Fire, Grass or Water starter</b>,
+        keep it fed and watered, and take it through <b>wild battles, duels and four gym bosses</b>. A one-second
+        clock advances every pet in the database whether or not anyone is watching — and when a stat falls to 3,
+        or a wild challenger appears, a <b>push notification</b> goes out to the owner.
+      </p>
+      <div class="specs">
+        <div><span class="k">Runtime</span><span class="v">Node 22.13 · Express 5</span></div>
+        <div><span class="k">Database</span><span class="v">node:sqlite — built in, no ORM, no driver</span></div>
+        <div><span class="k">Battles</span><span class="v">turn-by-turn, resolved server-side</span></div>
+        <div><span class="k">Notifications</span><span class="v">web-push over VAPID + service worker</span></div>
+        <div><span class="k">Frontend</span><span class="v">HTML, CSS, JS — no framework, no build step</span></div>
+        <div><span class="k">Dependencies</span><span class="v">2</span></div>
+      </div>
+    </div>
+
+    <div class="device">
+      <p class="cap">Fig. 1 — care unit</p>
+      <div class="screen">
+        <canvas id="lcd" width="320" height="256" role="img" aria-label="Dot-matrix screen showing the pet and its food, water and energy gauges"></canvas>
+      </div>
+      <div class="readout">
+        <span>AGE <b id="r-age">0</b></span>
+        <span id="r-mood">HAPPY</span>
+        <span>HR <b id="r-hr">0</b></span>
+        <span id="r-speed">x1</span>
+      </div>
+      <div class="pads">
+        <button type="button" id="b-feed"><span>A</span>FEED</button>
+        <button type="button" id="b-water"><span>B</span>WATER</button>
+        <button type="button" id="b-speed"><span>C</span>SPEED</button>
+      </div>
+      <div class="keys" id="type-keys" role="group" aria-label="Starter type"></div>
+      <p class="brandplate">Pocket Pet</p>
+    </div>
+  </div>
+</div>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal">
+      <span class="fig">§1</span>
+      A pet's <em>type</em> is chosen at adoption and never changes. Its <em>form</em> follows level; its <em>look</em> also follows age.
+    </div>
+    <div>
+      <h2>Starters, types, forms</h2>
+      <p class="intro">
+        Every pet is one of three starters. Type decides its colour, the moves it learns, and how much damage it
+        deals and takes. The circle is closed: each type beats exactly one other and loses to exactly one.
+      </p>
+      <div class="triangle">
+        <div class="beats"><span class="t" style="color:var(--fire)">Fire · Ember</span> <span class="x">beats</span> <span class="t" style="color:var(--grass)">Grass</span> <span class="x">— ×1.5 damage, ×0.75 the other way</span></div>
+        <div class="beats"><span class="t" style="color:var(--grass)">Grass · Sprout</span> <span class="x">beats</span> <span class="t" style="color:var(--water)">Water</span></div>
+        <div class="beats"><span class="t" style="color:var(--water)">Water · Drop</span> <span class="x">beats</span> <span class="t" style="color:var(--fire)">Fire</span></div>
+      </div>
+
+      <h3>Evolution chart</h3>
+      <p style="color:var(--ink-soft);max-width:58ch">
+        A pet evolves at level 4 and again at level 8, each form bringing a new look and a new move. Every sprite
+        below is drawn by rasterising the project's own <code>petSvg</code> artwork onto the dot matrix.
+      </p>
+      <div class="forms" id="form-chart">
+        <span class="hd"></span><span class="hd">Level 1</span><span class="hd">Level 4</span><span class="hd">Level 8</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal">
+      <span class="fig">§2</span>
+      Fig. 2 runs the damage, status, flee and faint maths from <code>src/battle.js</code> against a random challenger.
+      Server-side, nothing about a battle is trusted to the browser.
+    </div>
+    <div>
+      <h2>Battle</h2>
+      <p class="intro">
+        Wild battles are not optional. Every game hour, a healthy pet that isn't already fighting has a
+        <b>15% chance</b> of being met by a challenger within one level of itself. The battle opens by itself and
+        can't be closed until it ends.
+      </p>
+
+      <div class="device wide" style="margin:1.7rem 0 0">
+        <p class="cap">Fig. 2 — battle unit</p>
+        <div class="screen">
+          <canvas id="arena" width="336" height="192" role="img" aria-label="Battle screen with both fighters and their HP bars"></canvas>
+        </div>
+        <div class="readout">
+          <span id="b-enemy">—</span>
+          <span id="b-turn">ROUND 0</span>
+          <span id="b-ally">—</span>
+        </div>
+        <p class="log" id="b-log" role="status">A wild challenger appeared.</p>
+        <div class="moves" id="b-moves"></div>
+      </div>
+
+      <h3>How damage is found</h3>
+      <div class="formula">power × effectiveness × (1 + 0.05 × level) × happiness × trait × soak × roll(0.85–1.00)
+→ rounded, minimum 1.      HP = 24 + 3 × level   (+6 if Hardy, ×1.5 for a boss)</div>
+
+      <h3>Moves</h3>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Move</th><th>Type</th><th class="num">Power</th><th>Leaves</th><th>Unlocks</th></tr></thead>
+          <tbody>
+            <tr><td>Tackle</td><td>normal</td><td class="num">4</td><td>—</td><td class="note">From the start</td></tr>
+            <tr><td>Spark / Vine Whip / Bubble</td><td>typed</td><td class="num">5</td><td>25%</td><td class="note">First form</td></tr>
+            <tr><td>Flame Burst / Leaf Blade / Tidal Splash</td><td>typed</td><td class="num">8</td><td>20%</td><td class="note">Level 4 form</td></tr>
+            <tr><td>Inferno / Solar Beam / Hydro Pump</td><td>typed</td><td class="num">12</td><td>35%</td><td class="note">Level 8 form — costs 1 energy</td></tr>
+            <tr><td>Focus</td><td>normal</td><td class="num">0</td><td>heals 8</td><td class="note">A 5-win streak</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Status effects — three rounds each</h3>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Status</th><th>From</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td class="fire">Burned</td><td>Fire moves</td><td class="note">2 damage at the end of every round</td></tr>
+            <tr><td class="grass">Poisoned</td><td>Grass moves</td><td class="note">1, then 2, then 3 damage — it gets worse</td></tr>
+            <tr><td class="water">Soaked</td><td>Water moves</td><td class="note">Its own attacks do 25% less damage</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Running and catching</h3>
+      <p style="color:var(--ink-soft);max-width:60ch">
+        Running starts at <b>50%</b>, shifts 10% per level of difference, and climbs 15% with every failed try
+        (kept between 10% and 95%); a failed attempt hands the challenger a free attack. A <b>Capture Ball</b>
+        catches at 15% against a full-health challenger, rising with the health it has lost — up to 80% at zero —
+        plus 10% while it has a status. A caught challenger joins your pets at its own level, with its own trait.
+      </p>
+      <p style="color:var(--ink-soft);max-width:60ch">
+        <b>Winning</b> pays 10 + 2 × the challenger's level in coins, 8 + 4 × its level in XP, +1 happiness and a
+        longer streak. <b>Losing</b> costs 2 food, 2 water, 2 energy and the streak — and losing while already
+        starving brings death two hours closer.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§3</span> Age decides the life stage and the look. Level decides power, HP, form and moves. They run independently.</div>
+    <div>
+      <h2>Progression</h2>
+      <div class="entries">
+        <div class="entry"><div><span class="k">Experience</span><h3>Levels</h3></div>
+          <p>A win gives 8 + 4 × the challenger's level, a loss still gives 3. Going from level L to L+1 costs 15 × L, so the curve stretches as it climbs.</p></div>
+        <div class="entry"><div><span class="k">Forms</span><h3>Two evolutions</h3></div>
+          <p>Level 4 and level 8. Each brings a new species name, new artwork — with an evolution animation in the battle screen — more HP, and the next move in the type's line.</p></div>
+        <div class="entry"><div><span class="k">Age</span><h3>Baby, adult, elder</h3></div>
+          <p>Ages 0–9, 10–29 and 30+. Elders get round glasses and a cane. Age only climbs in hours where food and water are both above 3.</p></div>
+        <div class="entry"><div><span class="k">Rewards</span><h3>Focus and the crown</h3></div>
+          <p>A 5-win streak teaches Focus, which recovers 8 HP. Ten total wins earn the pet a crown it wears from then on.</p></div>
+        <div class="entry"><div><span class="k">Boards</span><h3>Leaderboards</h3></div>
+          <p>Top 20 by age (Oldest) and by battles won (Champions), across every owner. The Champions board is also where duels are started.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§4</span> Duels and gym fights are friendly: no running, no balls, and a loss costs no food or water.</div>
+    <div>
+      <h2>Duels &amp; gym bosses</h2>
+      <p class="intro">
+        On the Champions board, any other owner's living pet carries a <b>Challenge</b> button. The computer plays
+        their pet and fights smarter than a wild challenger — it mostly picks its best move against your type and
+        heals with Focus when it drops low. The defending pet's stats and record never change; its owner just
+        gets a notification with the result. The same pair can't meet again for five minutes.
+      </p>
+      <h3>The four gyms</h3>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Leader</th><th>Pet</th><th class="num">Needs</th><th>Badge</th><th class="num">Coins</th></tr></thead>
+          <tbody>
+            <tr><td>Kael</td><td class="fire">Blazon · Fire · Lv 4</td><td class="num">Lv 3</td><td>🔥 Cinder</td><td class="num">50</td></tr>
+            <tr><td>Ivy</td><td class="grass">Thornet · Grass · Lv 6</td><td class="num">Lv 5</td><td>🌿 Bloom</td><td class="num">80</td></tr>
+            <tr><td>Marin</td><td class="water">Tsunamaw · Water · Lv 9</td><td class="num">Lv 8</td><td>🌊 Tide</td><td class="num">120</td></tr>
+            <tr><td>Rex</td><td class="fire">Infernyx · Fire · Lv 12</td><td class="num">Lv 11</td><td>👑 Apex</td><td class="num">200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:.9rem;color:var(--ink-soft);max-width:60ch">
+        Bosses carry 1.5× HP and know Focus. Each badge won unlocks more of the shop.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§5</span> Using an item in battle takes your turn, so the challenger still attacks — except after a Smoke Ball or a successful catch.</div>
+    <div>
+      <h2>Coins, shop, bag</h2>
+      <p class="intro">
+        New owners start with 20 coins and 2 Potions. Battles and daily rewards pay the rest.
+      </p>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Badges</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Potion</td><td class="num">15</td><td class="num">—</td><td class="note">Heals 12 HP in battle</td></tr>
+            <tr><td>Remedy</td><td class="num">10</td><td class="num">—</td><td class="note">Cures a status in battle</td></tr>
+            <tr><td>Capture Ball</td><td class="num">30</td><td class="num">—</td><td class="note">Try to catch a wild challenger</td></tr>
+            <tr><td>Smoke Ball</td><td class="num">20</td><td class="num">—</td><td class="note">Guaranteed escape from a wild battle</td></tr>
+            <tr><td>Energy Berry</td><td class="num">12</td><td class="num">—</td><td class="note">+3 energy, outside battle</td></tr>
+            <tr><td>Super Potion</td><td class="num">35</td><td class="num">1</td><td class="note">Heals 30 HP in battle</td></tr>
+            <tr><td>Treat</td><td class="num">18</td><td class="num">1</td><td class="note">+4 happiness, outside battle</td></tr>
+            <tr><td>Full Restore</td><td class="num">60</td><td class="num">2</td><td class="note">Heals all HP and cures any status</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="twocol" style="margin-top:1.7rem">
+        <div>
+          <h3 style="margin-top:0">Accessories</h3>
+          <p style="color:var(--ink-soft)">Bow 25, Scarf 30, Sunglasses 35, Party Hat 40. Bought once, then any of the owner's pets can wear one — it shows on the pet and in duels.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Daily reward</h3>
+          <p style="color:var(--ink-soft)">Day 1 pays 10 coins and each day in a row adds 5, up to 40 from day 7 on, plus a Super Potion every seventh day. Miss a day and the streak restarts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§6</span> Traits, happiness and the clock all feed back into battle damage — the care loop and the battle loop are not separate games.</div>
+    <div>
+      <h2>A life, not just stats</h2>
+      <h3 style="margin-top:0">Traits — one at random, for life</h3>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Trait</th><th>Upside</th><th>Downside</th></tr></thead>
+          <tbody>
+            <tr><td>Greedy</td><td class="note">Hits 15% harder</td><td class="note">Eats an extra portion every third hour</td></tr>
+            <tr><td>Lazy</td><td class="note">Only tires every other hungry hour</td><td class="note">15% worse at running away</td></tr>
+            <tr><td>Brave</td><td class="note">Hits 30% harder below half HP</td><td class="note">—</td></tr>
+            <tr><td>Swift</td><td class="note">20% better at running away</td><td class="note">—</td></tr>
+            <tr><td>Hardy</td><td class="note">6 extra HP in battle</td><td class="note">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="twocol" style="margin-top:1.8rem">
+        <div>
+          <h3 style="margin-top:0">Happiness</h3>
+          <p style="color:var(--ink-soft)">A fifth stat, 0–10, starting at 7. Petting gives +2 once an hour, a Treat +4, a win +1. It wears down every fourth daytime hour and with every loss. Below 4 the pet looks sad — and damage scales from ×0.9 at zero to ×1.1 at ten.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Day and night</h3>
+          <p style="color:var(--ink-soft)">Each pet keeps its own clock from 08:00, one hour per game hour. From 20:00 to 06:00 it sleeps under a night sky: no duels, no happiness decay — but a <b>Shadow</b> challenger can ambush it, two levels stronger, in a dark arena, for double coins.</p>
+        </div>
+      </div>
+      <h3>Death</h3>
+      <p style="color:var(--ink-soft);max-width:60ch">
+        Food or water at <b>0 for six game hours running</b> and the pet dies. A dead pet stops aging, can't be fed
+        or battle, and stays as a memorial — keeping its leaderboard place — until its owner removes it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§7</span> Each step is checked against the values the pet had when the hour <em>began</em>, so one bad hour can't cascade inside itself.</div>
+    <div>
+      <h2>One game hour</h2>
+      <p class="intro">
+        Stats run 0 to 10; a new pet starts at food 8, water 8, energy 10. An hour is 30 real seconds by default
+        (<code>GAME_HOUR_MS</code>), divided by the pet's speed. Fig. 1 runs at 6 seconds so a pet can visibly
+        decline inside a presentation.
+      </p>
+      <ol class="seq">
+        <li><span class="cond">always</span><span class="eff">Food −1 and water −1. The clock moves one hour.</span></li>
+        <li><span class="cond">food ≤ 3 or water ≤ 3</span><span class="eff">Energy −1 — too hungry or thirsty to rest. Happiness −1.</span></li>
+        <li><span class="cond">otherwise</span><span class="eff">Energy +1 and age +1. <em>A neglected pet never grows older.</em></span></li>
+        <li><span class="cond">healthy, not battling</span><span class="eff">15% chance a wild challenger appears — the battle starts at once and costs 2 energy.</span></li>
+        <li><span class="cond">on crossing ≤ 3</span><span class="eff">Push to the owner — once, on the crossing, not every tick.</span></li>
+        <li><span class="cond">0 food or water, 6 hours</span><span class="eff">The pet dies.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§8</span> Everything under <code>/api/pets</code>, <code>/api/shop</code>, <code>/api/daily</code> and <code>/api/push/subscribe</code> needs <code>Authorization: Bearer &lt;token&gt;</code>.</div>
+    <div>
+      <h2>HTTP interface</h2>
+      <div class="scroller">
+        <table>
+          <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td class="verb">POST</td><td>/api/login</td><td class="note">Log in or sign up; returns a token</td></tr>
+            <tr><td class="verb">POST</td><td>/api/logout</td><td class="note">End the session, forget this browser's subscription</td></tr>
+            <tr><td class="verb">GET</td><td>/api/me</td><td class="note">Owner, with coins, bag, accessories, badges and daily</td></tr>
+            <tr><td class="verb">POST</td><td>/api/daily</td><td class="note">Claim today's reward</td></tr>
+            <tr><td class="verb">GET</td><td>/api/config</td><td class="note">Game constants for the frontend</td></tr>
+            <tr><td class="verb">GET</td><td>/api/pets</td><td class="note">All your pets, brought up to date first</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets</td><td class="note">Adopt a starter — fire, grass or water</td></tr>
+            <tr><td class="verb">GET</td><td>/api/pets/:id</td><td class="note">One pet</td></tr>
+            <tr><td class="verb">DELETE</td><td>/api/pets/:id</td><td class="note">Release a pet</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/feed</td><td class="note">+3 food</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/water</td><td class="note">+3 water</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/pet</td><td class="note">Pet it: +2 happiness, once per game hour</td></tr>
+            <tr><td class="verb">PUT</td><td>/api/pets/:id/speed</td><td class="note">Set the time multiplier</td></tr>
+            <tr><td class="verb">PUT</td><td>/api/pets/:id/type</td><td class="note">Choose a type for a pet that has none — once</td></tr>
+            <tr><td class="verb">PUT</td><td>/api/pets/:id/accessory</td><td class="note">Wear an owned accessory, or take it off</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/use</td><td class="note">Use an item outside battle</td></tr>
+            <tr><td class="verb">GET</td><td>/api/pets/:id/battle</td><td class="note">The battle in progress, or null</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/battle/move</td><td class="note">Use a move; the challenger answers</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/battle/item</td><td class="note">Use a battle item; a catch returns the new pet</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/battle/flee</td><td class="note">Try to run — may fail</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/challenge</td><td class="note">Duel another owner's pet</td></tr>
+            <tr><td class="verb">POST</td><td>/api/pets/:id/boss</td><td class="note">Fight the next gym boss</td></tr>
+            <tr><td class="verb">POST</td><td>/api/shop/buy</td><td class="note">Buy items or an accessory; returns the wallet</td></tr>
+            <tr><td class="verb">GET</td><td>/api/leaderboard</td><td class="note">Top 20 by age or by wins</td></tr>
+            <tr><td class="verb">GET</td><td>/api/push/key</td><td class="note">VAPID public key</td></tr>
+            <tr><td class="verb">POST</td><td>/api/push/subscribe</td><td class="note">Register this browser for notifications</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§9</span> <code>game.js</code> and <code>battle.js</code> are pure: no database, no HTTP. That's what makes the rules testable — and what lets Fig. 1 and Fig. 2 run the same logic in a browser.</div>
+    <div>
+      <h2>Inside</h2>
+      <div class="modules">
+        <div class="module"><div><span class="file">server.js</span><br><span class="lines">520 lines</span></div>
+          <ul><li><b>Express app</b> and all 26 routes</li><li>Bearer-token <b>auth middleware</b></li><li>The <b>one-second clock</b>: advances pets, rolls encounters, sends pushes</li></ul></div>
+        <div class="module"><div><span class="file">src/game.js</span><br><span class="lines">485 lines</span></div>
+          <ul><li>Stat rules, the hour tick, <b>death countdown</b></li><li>Types, forms, moves, traits, statuses, bosses, shop</li><li><b>XP curve</b>, levels, evolutions, day/night, happiness</li></ul></div>
+        <div class="module"><div><span class="file">src/battle.js</span><br><span class="lines">391 lines</span></div>
+          <ul><li>Turn-by-turn <b>battle state machine</b></li><li>Damage, statuses, fleeing, catching, fainting</li><li>Emits an <b>event list</b> the frontend animates</li></ul></div>
+        <div class="module"><div><span class="file">src/db.js</span><br><span class="lines">333 lines</span></div>
+          <ul><li><b>node:sqlite</b> schema and queries</li><li>Owners, pets, sessions, inventory, badges, subscriptions</li></ul></div>
+        <div class="module"><div><span class="file">src/push.js</span><br><span class="lines">48 lines</span></div>
+          <ul><li>Generates the <b>VAPID key pair</b> on first run</li><li>Sends to every subscription, drops expired ones</li></ul></div>
+        <div class="module"><div><span class="file">public/</span><br><span class="lines">2,224 lines</span></div>
+          <ul><li><code>app.js</code> — views, the animated arena, generated pet artwork</li><li><code>styles.css</code>, <code>index.html</code>, <code>icon.svg</code></li><li><code>sw.js</code> — shows pushes, routes the click to the right pet</li></ul></div>
+      </div>
+      <div class="pipe"><b>tick · 1s</b>   each pet → advance() → stats, clock, death check
+            → crossed low? → push        → service worker → <b>notification</b>
+            → 15% roll     → newBattle() → push          → arena opens by itself
+<b>browser</b>    GET /api/pets every 3s → redraw
+            POST .../battle/move → server resolves the round → <b>event list</b> → animation</div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <div class="marginal"><span class="fig">§10</span> Push works on <code>localhost</code> without HTTPS. Any other host needs TLS.</div>
+    <div>
+      <h2>Running it</h2>
+      <div class="twocol">
+        <div>
+          <h3 style="margin-top:0">Two commands</h3>
+          <pre><span class="c"># Node 22.13 or newer</span>
+git checkout starters-and-battles
+npm install
+npm start    <span class="c"># localhost:3000</span>
+npm run dev  <span class="c"># restart on change</span></pre>
+          <p style="margin-top:.8rem;color:var(--ink-soft)">For a demo, set <code>ENCOUNTER_CHANCE=1</code> so a wild challenger turns up every single game hour.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Environment</h3>
+          <div class="scroller">
+            <table>
+              <thead><tr><th>Variable</th><th>Default</th></tr></thead>
+              <tbody>
+                <tr><td>PORT</td><td>3000</td></tr>
+                <tr><td>GAME_HOUR_MS</td><td>30000</td></tr>
+                <tr><td>ENCOUNTER_CHANCE</td><td>0.15</td></tr>
+                <tr><td>DB_FILE</td><td>data/pets.db</td></tr>
+                <tr><td>VAPID_SUBJECT</td><td>mailto:admin@…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  Figures 1 and 2 run the rules from <code>src/game.js</code> and <code>src/battle.js</code>, unchanged, in your browser.
+  Source: <a href="https://github.com/edysojog/proiect_tweb/tree/starters-and-battles">edysojog/proiect_tweb</a>, branch <code>starters-and-battles</code>.
+</footer>
+
+<script>
+/* ============================================================
+   Rules lifted from src/game.js and src/battle.js
+   ============================================================ */
+var MIN = 0, MAX = 10, LOW = 3, FEED = 3, WATERAMT = 3, HOUR_MS = 6000;
+var SPEEDS = [1, 2, 4, 8];
+var STRONG = 1.5, WEAK = 0.75;
+
+var TYPES = { fire: { strong: 'grass' }, grass: { strong: 'water' }, water: { strong: 'fire' } };
+var FORMS = {
+  fire:  ['Ember', 'Blazon', 'Infernyx'],
+  grass: ['Sprout', 'Thornet', 'Verdagon'],
+  water: ['Drop', 'Ripplet', 'Tsunamaw']
+};
+var TYPE_MOVES = {
+  fire:  ['spark', 'flame_burst', 'inferno'],
+  grass: ['vine_whip', 'leaf_blade', 'solar_beam'],
+  water: ['bubble', 'tidal_splash', 'hydro_pump']
+};
+var MOVES = {
+  tackle:       { name: 'TACKLE',  type: 'normal', power: 4 },
+  spark:        { name: 'SPARK',   type: 'fire',  power: 5,  status: 'burn',   chance: .25 },
+  vine_whip:    { name: 'VINE WHIP', type: 'grass', power: 5, status: 'poison', chance: .25 },
+  bubble:       { name: 'BUBBLE',  type: 'water', power: 5,  status: 'soak',   chance: .25 },
+  flame_burst:  { name: 'FLAME BURST', type: 'fire', power: 8, status: 'burn',  chance: .2 },
+  leaf_blade:   { name: 'LEAF BLADE',  type: 'grass', power: 8, status: 'poison', chance: .2 },
+  tidal_splash: { name: 'TIDAL SPLASH', type: 'water', power: 8, status: 'soak', chance: .2 },
+  inferno:      { name: 'INFERNO', type: 'fire',  power: 12, status: 'burn',   chance: .35 },
+  solar_beam:   { name: 'SOLAR BEAM', type: 'grass', power: 12, status: 'poison', chance: .35 },
+  hydro_pump:   { name: 'HYDRO PUMP', type: 'water', power: 12, status: 'soak', chance: .35 },
+  focus:        { name: 'FOCUS',   type: 'normal', power: 0, heal: 8 }
+};
+var STATUSES = {
+  burn:   { name: 'BURNED',   damage: 2 },
+  poison: { name: 'POISONED', rising: true },
+  soak:   { name: 'SOAKED',   weaken: .75 }
+};
+
+function clamp(v, lo, hi) { return Math.max(lo === undefined ? MIN : lo, Math.min(hi === undefined ? MAX : hi, v)); }
+function isLow(v) { return v <= LOW; }
+function roll() { return .85 + Math.random() * .15; }
+function hpFor(level) { return 24 + level * 3; }
+function formFor(level) { return (level >= 4 ? 1 : 0) + (level >= 8 ? 1 : 0); }
+function movesFor(type, form, focus) {
+  var ids = ['tackle'].concat(TYPE_MOVES[type].slice(0, form + 1));
+  if (focus) ids.push('focus');
+  return ids;
+}
+function effectiveness(moveType, targetType) {
+  if (moveType === 'normal') return 1;
+  if (TYPES[moveType].strong === targetType) return STRONG;
+  if (TYPES[targetType].strong === moveType) return WEAK;
+  return 1;
+}
+
+/* ============================================================
+   Dot-matrix renderer.
+   Sprites are not hand-drawn: the body path from public/icon.svg plus the
+   type parts from public/app.js formParts() are rasterised at matrix
+   resolution and thresholded, so the LCD and the real app share a drawing.
+   ============================================================ */
+var BODY = 'M100 52 C150 52 166 100 162 130 C158 164 130 180 100 180 C70 180 42 164 38 130 C34 100 50 52 100 52Z';
+var FEET = [[72, 178, 15, 8], [128, 178, 15, 8]];
+var PARTS = {
+  fire:  { back: 'M150 160 C178 162 190 140 184 112 C178 128 170 128 168 118 C164 138 158 146 148 150Z',
+           two:  'M64 74 L44 34 L82 60Z M136 74 L156 34 L118 60Z' },
+  grass: { back: 'M44 130 C20 124 10 106 14 90 C30 94 42 108 46 122Z M156 130 C180 124 190 106 186 90 C170 94 158 108 154 122Z',
+           two:  'M118 46 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0Z' },
+  water: { back: 'M42 122 C18 116 10 98 16 84 C28 98 40 104 48 108Z M158 122 C182 116 190 98 184 84 C172 98 160 104 152 108Z',
+           two:  'M146 168 C170 176 192 166 196 146 C182 154 168 152 158 146Z M60 70 C56 52 66 40 76 40 C72 50 74 58 80 62Z M140 70 C144 52 134 40 124 40 C128 50 126 58 120 62Z' }
+};
+var FACES = {
+  happy:    { eyes: 'M71 108 Q80 96 89 108 M111 108 Q120 96 129 108', mouth: 'M86 126 Q100 142 114 126' },
+  hungry:   { eyes: 'M69 104 L91 104 M109 104 L131 104',              mouth: 'M86 136 Q100 120 114 136' },
+  thirsty:  { eyes: 'M69 104 L91 104 M109 104 L131 104',              mouth: 'M86 132 Q100 124 114 138' },
+  tired:    { eyes: 'M71 110 Q80 120 89 110 M111 110 Q120 120 129 110', mouth: 'M88 132 L112 132' },
+  sad:      { eyes: 'M72 100 L88 106 M128 100 L112 106',              mouth: 'M88 134 Q100 123 112 134' },
+  critical: { eyes: 'M72 99 L88 115 M88 99 L72 115 M112 99 L128 115 M128 99 L112 115', mouth: 'M86 138 Q100 120 114 138' }
+};
+
+var off = document.createElement('canvas');
+var octx = off.getContext('2d', { willReadFrequently: true });
+var spriteCache = {};
+
+// Returns a size x size grid of 0/1 for one pet drawing.
+function sprite(type, form, mood, size) {
+  var key = type + form + mood + size;
+  if (spriteCache[key]) return spriteCache[key];
+  off.width = off.height = size;
+  var s = size / 200;
+  octx.setTransform(1, 0, 0, 1, 0, 0);
+  octx.clearRect(0, 0, size, size);
+  octx.setTransform(s, 0, 0, s, 0, 0);
+  octx.fillStyle = '#000'; octx.strokeStyle = '#000'; octx.lineCap = 'round'; octx.lineJoin = 'round';
+
+  var p = PARTS[type];
+  if (p) {
+    octx.fill(new Path2D(p.back));
+    if (form >= 2) octx.fill(new Path2D(p.two));
+  }
+  FEET.forEach(function (f) { octx.beginPath(); octx.ellipse(f[0], f[1], f[2], f[3], 0, 0, 6.3); octx.fill(); });
+  octx.fill(new Path2D(BODY));
+
+  octx.globalCompositeOperation = 'destination-out';   // features punch holes, like a real 1-bit panel
+  octx.lineWidth = 200 / size * 2.6;
+  octx.stroke(new Path2D(FACES[mood].eyes));
+  octx.stroke(new Path2D(FACES[mood].mouth));
+  octx.globalCompositeOperation = 'source-over';
+
+  var px = octx.getImageData(0, 0, size, size).data;
+  var g = new Uint8Array(size * size);
+  for (var i = 0; i < g.length; i++) g[i] = px[i * 4 + 3] > 110 ? 1 : 0;
+  spriteCache[key] = g;
+  return g;
+}
+
+// A grid of cells, drawn onto a canvas with the off-pixels still faintly visible.
+function Matrix(canvas, cols, rows) {
+  this.canvas = canvas; this.cols = cols; this.rows = rows;
+  this.cell = Math.floor(canvas.width / cols);
+  this.g = new Uint8Array(cols * rows);
+  this.ctx = canvas.getContext('2d');
+}
+Matrix.prototype.clear = function () { this.g.fill(0); };
+Matrix.prototype.set = function (x, y, on) {
+  if (x >= 0 && x < this.cols && y >= 0 && y < this.rows) this.g[y * this.cols + x] = on ? 1 : 0;
+};
+Matrix.prototype.blit = function (grid, size, ox, oy) {
+  for (var y = 0; y < size; y++)
+    for (var x = 0; x < size; x++)
+      if (grid[y * size + x]) this.set(ox + x, oy + y, 1);
+};
+Matrix.prototype.rect = function (x, y, w, h, on) {
+  for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) this.set(x + i, y + j, on);
+};
+Matrix.prototype.paint = function () {
+  var css = getComputedStyle(document.documentElement);
+  var on = css.getPropertyValue('--lcd-on').trim() || '#1b2310';
+  var dim = css.getPropertyValue('--lcd-dim').trim() || '#8ea43a';
+  this.ctx.fillStyle = css.getPropertyValue('--lcd').trim() || '#9db440';
+  this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+  for (var y = 0; y < this.rows; y++) {
+    for (var x = 0; x < this.cols; x++) {
+      this.ctx.fillStyle = this.g[y * this.cols + x] ? on : dim;
+      this.ctx.fillRect(x * this.cell, y * this.cell, this.cell - 1, this.cell - 1);
+    }
+  }
+};
+
+/* ============================================================
+   Fig. 1 — the care unit
+   ============================================================ */
+var pet = { type: 'fire', food: 8, water: 8, energy: 10, age: 0, speed: 1, progress: 0, happiness: 7 };
+var hours = 0;
+
+function applyHour(p) {
+  var bad = isLow(p.food) || isLow(p.water);
+  p.food = clamp(p.food - 1);
+  p.water = clamp(p.water - 1);
+  p.energy = clamp(p.energy + (bad ? -1 : 1));
+  if (bad) p.happiness = clamp(p.happiness - 1);
+  else p.age += 1;
+}
+function advance(p, elapsed) {
+  var before = { food: p.food, water: p.water, energy: p.energy };
+  p.progress += elapsed * p.speed;
+  var n = Math.floor(p.progress / HOUR_MS);
+  p.progress -= n * HOUR_MS;
+  for (var i = 0; i < n; i++) applyHour(p);
+  hours += n;
+  return ['food', 'water', 'energy'].filter(function (s) { return !isLow(before[s]) && isLow(p[s]); });
+}
+function mood(p) {
+  if (p.food === 0 || p.water === 0 || p.energy === 0) return 'critical';
+  if (isLow(p.food)) return 'hungry';
+  if (isLow(p.water)) return 'thirsty';
+  if (isLow(p.energy)) return 'tired';
+  if (isLow(p.happiness)) return 'sad';
+  return 'happy';
+}
+
+var care = new Matrix(document.getElementById('lcd'), 40, 32);
+var elAge = document.getElementById('r-age'), elHr = document.getElementById('r-hr');
+var elMood = document.getElementById('r-mood'), elSpeed = document.getElementById('r-speed');
+
+function gauge(m, col, value, blink) {
+  var h = 22, base = 28;
+  m.set(col, base - h - 2, 1); m.set(col + 1, base - h - 2, 1);
+  for (var i = 0; i < h; i++) {
+    var lit = i < Math.round(value / MAX * h) && !(blink && Math.floor(Date.now() / 320) % 2);
+    m.set(col, base - i, lit); m.set(col + 1, base - i, lit);
+  }
+}
+
+function renderCare() {
+  var m = mood(pet);
+  care.clear();
+  var hop = (m === 'happy' && Math.floor(Date.now() / 460) % 2) ? -1 : 0;
+  care.blit(sprite(pet.type, 0, m, 26), 26, 2, 3 + hop);
+  gauge(care, 31, pet.food, isLow(pet.food));
+  gauge(care, 34, pet.water, isLow(pet.water));
+  gauge(care, 37, pet.energy, isLow(pet.energy));
+  var w = Math.round(pet.progress / HOUR_MS * 26);
+  for (var i = 0; i < 26; i++) care.set(2 + i, 31, i < w);
+  care.paint();
+  elAge.textContent = pet.age;
+  elHr.textContent = hours;
+  elMood.textContent = m.toUpperCase();
+  elMood.className = m === 'happy' ? '' : 'warn';
+  elSpeed.textContent = 'x' + pet.speed;
+}
+
+document.getElementById('b-feed').onclick = function () { pet.food = clamp(pet.food + FEED); pet.happiness = clamp(pet.happiness + 1); renderCare(); };
+document.getElementById('b-water').onclick = function () { pet.water = clamp(pet.water + WATERAMT); pet.happiness = clamp(pet.happiness + 1); renderCare(); };
+document.getElementById('b-speed').onclick = function () { pet.speed = SPEEDS[(SPEEDS.indexOf(pet.speed) + 1) % SPEEDS.length]; renderCare(); };
+
+['fire', 'grass', 'water'].forEach(function (t) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = FORMS[t][0].toUpperCase();
+  b.setAttribute('aria-pressed', String(t === pet.type));
+  b.onclick = function () {
+    pet.type = t;
+    document.querySelectorAll('#type-keys button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    renderCare();
+  };
+  document.getElementById('type-keys').appendChild(b);
+});
+
+var last = performance.now();
+(function loop(now) {
+  advance(pet, Math.min(now - last, 2000));
+  last = now;
+  renderCare();
+  requestAnimationFrame(loop);
+})(last);
+
+/* ============================================================
+   The evolution chart — nine sprites, same rasteriser
+   ============================================================ */
+(function () {
+  var chart = document.getElementById('form-chart');
+  ['fire', 'grass', 'water'].forEach(function (type) {
+    var label = document.createElement('span');
+    label.className = 'row-label';
+    label.textContent = type;
+    label.style.color = 'var(--' + type + ')';
+    chart.appendChild(label);
+    [0, 1, 2].forEach(function (form) {
+      var fig = document.createElement('figure');
+      var c = document.createElement('canvas');
+      c.width = c.height = 128;
+      fig.appendChild(c);
+      var cap = document.createElement('figcaption');
+      cap.textContent = FORMS[type][form];
+      fig.appendChild(cap);
+      chart.appendChild(fig);
+      var m = new Matrix(c, 32, 32);
+      m.blit(sprite(type, form, 'happy', 30), 30, 1, 1);
+      m.paint();
+    });
+  });
+})();
+
+/* ============================================================
+   Fig. 2 — the battle unit
+   ============================================================ */
+var arena = new Matrix(document.getElementById('arena'), 56, 32);
+var bLog = document.getElementById('b-log'), bTurn = document.getElementById('b-turn');
+var bEnemy = document.getElementById('b-enemy'), bAlly = document.getElementById('b-ally');
+var movesBox = document.getElementById('b-moves');
+var battle = null, flash = { pet: 0, enemy: 0 }, busy = false;
+
+function fighter(name, type, level, focus) {
+  var hp = hpFor(level);
+  return { name: name, type: type, level: level, hp: hp, maxHp: hp, status: null, moves: movesFor(type, formFor(level), focus) };
+}
+
+function newBattle() {
+  var mine = fighter('MOMO', 'fire', 8, true);
+  var types = ['fire', 'grass', 'water'];
+  var et = types[Math.floor(Math.random() * 3)];
+  var el = 7 + Math.floor(Math.random() * 3);
+  var theirs = fighter(FORMS[et][formFor(el)].toUpperCase(), et, el, false);
+  battle = { pet: mine, enemy: theirs, round: 0, status: 'active', fleeAttempts: 0, log: ['A wild ' + theirs.name + ' appeared!'] };
+  renderBattle();
+}
+
+function act(side, moveId) {
+  var attacker = battle[side], defender = battle[side === 'pet' ? 'enemy' : 'pet'];
+  var move = MOVES[moveId];
+  if (move.heal) {
+    var healed = Math.min(move.heal, attacker.maxHp - attacker.hp);
+    attacker.hp += healed;
+    return attacker.name + ' used FOCUS, recovered ' + healed + ' HP.';
+  }
+  var eff = effectiveness(move.type, defender.type);
+  var soaked = attacker.status && STATUSES[attacker.status.id].weaken ? STATUSES[attacker.status.id].weaken : 1;
+  var amount = Math.max(1, Math.round(move.power * eff * (1 + attacker.level * .05) * soaked * roll()));
+  defender.hp = Math.max(0, defender.hp - amount);
+  flash[side === 'pet' ? 'enemy' : 'pet'] = Date.now() + 260;
+  var line = attacker.name + ' used ' + move.name + ', ' + amount + ' damage.';
+  if (eff > 1) line += ' <span class="sup">SUPER EFFECTIVE!</span>';
+  else if (eff < 1) line += ' Not very effective.';
+  if (move.status && defender.hp > 0 && !defender.status && Math.random() < move.chance) {
+    defender.status = { id: move.status, round: 0 };
+    line += ' ' + defender.name + ' is ' + STATUSES[move.status].name + '!';
+  }
+  return line;
+}
+
+// End of a round: burns and poison bite, and statuses wear off after three rounds.
+function tickStatus(side) {
+  var f = battle[side];
+  if (!f.status || f.hp <= 0) return '';
+  var s = STATUSES[f.status.id];
+  f.status.round += 1;
+  var dmg = s.rising ? f.status.round : (s.damage || 0);
+  var out = '';
+  if (dmg) {
+    f.hp = Math.max(0, f.hp - dmg);
+    out = f.name + ' took ' + dmg + ' from being ' + s.name.toLowerCase() + '. ';
+  }
+  if (f.status.round >= 3) { f.status = null; out += f.name + ' shook it off. '; }
+  return out;
+}
+
+function finish() {
+  if (battle.enemy.hp <= 0) { battle.status = 'won'; return battle.enemy.name + ' fainted. ' + battle.pet.name + ' wins — +' + (10 + 2 * battle.enemy.level) + ' coins, +' + (8 + 4 * battle.enemy.level) + ' XP.'; }
+  if (battle.pet.hp <= 0) { battle.status = 'lost'; return battle.pet.name + ' fainted. −2 food, −2 water, −2 energy.'; }
+  return '';
+}
+
+function round(playerMove) {
+  if (busy || battle.status !== 'active') return;
+  busy = true;
+  var lines = [act('pet', playerMove)];
+  var over = finish();
+  if (!over) {
+    var theirs = battle.enemy.moves[Math.floor(Math.random() * battle.enemy.moves.length)];
+    lines.push(act('enemy', theirs));
+    over = finish();
+  }
+  if (!over) {
+    var t = tickStatus('pet') + tickStatus('enemy');
+    if (t) lines.push(t.trim());
+    over = finish();
+  }
+  if (over) lines.push(over);
+  battle.round += 1;
+  battle.log = lines;
+  renderBattle();
+  setTimeout(function () { busy = false; }, 280);
+}
+
+function flee() {
+  if (busy || battle.status !== 'active') return;
+  var chance = clamp(.5 + (battle.pet.level - battle.enemy.level) * .1 + battle.fleeAttempts * .15, .1, .95);
+  if (Math.random() < chance) {
+    battle.status = 'fled';
+    battle.log = [battle.pet.name + ' got away safely. (' + Math.round(chance * 100) + '% chance)'];
+  } else {
+    battle.fleeAttempts += 1;
+    var l = act('enemy', battle.enemy.moves[Math.floor(Math.random() * battle.enemy.moves.length)]);
+    battle.log = ['Could not get away! (' + Math.round(chance * 100) + '% chance)', l];
+    var over = finish();
+    if (over) battle.log.push(over);
+  }
+  renderBattle();
+}
+
+function usePotion() {
+  if (busy || battle.status !== 'active') return;
+  var healed = Math.min(12, battle.pet.maxHp - battle.pet.hp);
+  battle.pet.hp += healed;
+  var lines = ['Used a POTION, recovered ' + healed + ' HP.'];
+  lines.push(act('enemy', battle.enemy.moves[Math.floor(Math.random() * battle.enemy.moves.length)]));
+  var over = finish();
+  if (over) lines.push(over);
+  battle.log = lines;
+  renderBattle();
+}
+
+function hpBar(m, x, y, w, f) {
+  var fill = Math.round(f.hp / f.maxHp * (w - 2));
+  m.rect(x, y, w, 1, 1);
+  m.rect(x, y + 2, w, 1, 1);
+  m.rect(x + 1, y + 1, fill, 1, 1);
+  if (f.status) for (var i = 0; i < 3; i++) m.set(x + w + 1, y + i, Math.floor(Date.now() / 300) % 2);
+}
+
+function renderBattle() {
+  arena.clear();
+  var now = Date.now();
+  if (!(flash.enemy > now && Math.floor(now / 80) % 2) && battle.enemy.hp > 0)
+    arena.blit(sprite(battle.enemy.type, formFor(battle.enemy.level), battle.enemy.hp > 0 ? 'happy' : 'critical', 22), 22, 32, 2);
+  if (!(flash.pet > now && Math.floor(now / 80) % 2) && battle.pet.hp > 0)
+    arena.blit(sprite(battle.pet.type, formFor(battle.pet.level), 'happy', 22), 22, 2, 8);
+  hpBar(arena, 2, 1, 24, battle.enemy);
+  hpBar(arena, 30, 27, 24, battle.pet);
+  arena.paint();
+
+  bEnemy.textContent = battle.enemy.name + ' L' + battle.enemy.level + ' ' + battle.enemy.hp + '/' + battle.enemy.maxHp;
+  bAlly.textContent = battle.pet.name + ' L' + battle.pet.level + ' ' + battle.pet.hp + '/' + battle.pet.maxHp;
+  bTurn.textContent = 'ROUND ' + battle.round;
+  bLog.innerHTML = battle.log.join('<br>');
+  renderMoves();
+}
+
+function renderMoves() {
+  movesBox.textContent = '';
+  if (battle.status !== 'active') {
+    var again = document.createElement('button');
+    again.type = 'button'; again.className = 'wide2';
+    again.innerHTML = 'NEXT CHALLENGER<span class="sub">' + battle.status.toUpperCase() + '</span>';
+    again.onclick = newBattle;
+    movesBox.appendChild(again);
+    return;
+  }
+  battle.pet.moves.forEach(function (id) {
+    var mv = MOVES[id], b = document.createElement('button');
+    b.type = 'button';
+    var eff = effectiveness(mv.type, battle.enemy.type);
+    var hint = mv.heal ? '+' + mv.heal + ' HP' : 'PWR ' + mv.power + (eff > 1 ? ' ×1.5' : eff < 1 ? ' ×0.75' : '');
+    b.innerHTML = mv.name + '<span class="sub">' + hint + '</span>';
+    b.onclick = function () { round(id); };
+    movesBox.appendChild(b);
+  });
+  var potion = document.createElement('button');
+  potion.type = 'button';
+  potion.innerHTML = 'POTION<span class="sub">+12 HP</span>';
+  potion.onclick = usePotion;
+  movesBox.appendChild(potion);
+  var run = document.createElement('button');
+  run.type = 'button';
+  run.innerHTML = 'RUN<span class="sub">' + Math.round(clamp(.5 + (battle.pet.level - battle.enemy.level) * .1 + battle.fleeAttempts * .15, .1, .95) * 100) + '%</span>';
+  run.onclick = flee;
+  movesBox.appendChild(run);
+}
+
+newBattle();
+setInterval(function () { if (battle) renderBattle(); }, 120);   // keeps the hit-flash and status blink alive
+
+/* ---------- self-checks against the documented rules ---------- */
+(function () {
+  var p = { food: 8, water: 8, energy: 9, age: 0, happiness: 7 };
+  applyHour(p);
+  console.assert(p.food === 7 && p.energy === 10 && p.age === 1, 'a fed pet rests and ages');
+  var q = { food: 3, water: 8, energy: 5, age: 4, happiness: 7 };
+  applyHour(q);
+  console.assert(q.energy === 4 && q.age === 4 && q.happiness === 6, 'a hungry pet tires, does not age, and sulks');
+  console.assert(effectiveness('fire', 'grass') === 1.5 && effectiveness('fire', 'water') === 0.75, 'the type circle holds');
+  console.assert(hpFor(8) === 48 && formFor(8) === 2 && formFor(4) === 1, 'HP and forms follow level');
+  console.assert(movesFor('water', 2, true).length === 5, 'a final form with Focus knows five moves');
+})();
+</script>
